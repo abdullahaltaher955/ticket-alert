@@ -47,6 +47,26 @@ def build_message(movie_id, mshows, movies):
     return "\n".join(lines)
 
 
+def write_status(movies, live):
+    items = []
+    for mid, m in movies.items():
+        if mid in live:
+            st = "live"
+        elif m.get("isUpcoming"):
+            st = "coming-soon"
+        else:
+            st = "not-on-sale"
+        items.append({
+            "title": m["title"]["en"],
+            "slug": m["slug"],
+            "date": m.get("localReleaseDate"),
+            "poster": m.get("posterUrl"),
+            "status": st,
+        })
+    order = {"live": 0, "coming-soon": 1, "not-on-sale": 2}
+    items.sort(key=lambda x: (order[x["status"]], x["date"] or ""))
+    json.dump(items, open("status.json", "w"), ensure_ascii=False, indent=1)
+    
 def main():
     movies = {m["id"]: m for m in get_json(MOVIES_URL)}
     shows = get_json(SHOWS_URL)
@@ -74,6 +94,7 @@ def main():
 
     if not DRY_RUN:
         json.dump(sorted(known), open(STATE_FILE, "w"))
+        write_status(movies, live)
     print(f"Done. {len(live)} movies currently on sale.")
 
 

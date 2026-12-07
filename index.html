@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Ticket Alert BD</title>
+<meta name="description" content="Free Telegram alerts the moment Star Cineplex tickets go on sale.">
+<style>
+:root{
+  --night:#17122b; --panel:#221b3d; --line:#3a3160;
+  --text:#efecfa; --muted:#a59fc4;
+  --live:#3ddc97; --wait:#ffb347; --tg:#2aabee;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--night);color:var(--text);
+  font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+a{color:inherit}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:52ch;margin:0 0 28px;font-size:1.05rem}
+.btn{display:inline-block;background:var(--tg);color:#04202e;font-weight:700;
+  padding:14px 22px;border-radius:10px;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.stub{position:relative;margin:44px 0 12px;padding:28px 26px;background:var(--panel);
+  border:1px solid var(--line);border-radius:14px}
+.stub::before,.stub::after{content:"";position:absolute;top:50%;width:26px;height:26px;
+  background:var(--night);border:1px solid var(--line);border-radius:50%;transform:translateY(-50%)}
+.stub::before{left:-14px}
+.stub::after{right:-14px}
+.stub h2{margin:0 0 6px;font-size:1.7rem;line-height:1.15}
+.stub .state{font-size:1.15rem;font-weight:700;color:var(--wait)}
+.stub.live .state{color:var(--live)}
+.stub p{margin:6px 0 0;color:var(--muted)}
+
+h3{font-size:1.1rem;margin:40px 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+li img{width:44px;height:64px;object-fit:cover;border-radius:4px;background:var(--panel);flex:none}
+li .t{flex:1;min-width:0}
+li .t b{display:block;overflow-wrap:anywhere}
+li .t span{color:var(--muted);font-size:.9rem}
+.chip{font-size:.85rem;font-weight:700;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--wait);color:var(--wait);white-space:nowrap}
+.chip.live{border-color:var(--live);color:var(--live)}
+.chip.off{border-color:var(--line);color:var(--muted)}
+
+.how{margin-top:44px;color:var(--muted)}
+.how b{color:var(--text)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+#err{color:var(--wait)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Get a Telegram alert the moment cinema tickets go on sale.</h1>
+  <p class="lede">Free, with no sign-up. A bot checks Star Cineplex every few minutes and posts to the channel as soon as a new movie opens for booking.</p>
+  <a class="btn" href="https://t.me/movie_ticket_alert_bd">Join the Telegram channel</a>
+
+  <section id="featured" aria-live="polite"></section>
+
+  <h3>Tracking right now</h3>
+  <p class="sub">Every movie on the Star Cineplex schedule.</p>
+  <ul id="list"><li>Loading movies…</li></ul>
+  <p id="err" hidden>Could not load the movie list. Refresh to try again.</p>
+
+  <p class="how"><b>How it works:</b> a script on GitHub runs about every 5 minutes, compares the booking schedule with the last check, and sends one message per newly opened movie. GitHub can delay runs by a few minutes at busy times.</p>
+
+  <footer>Unofficial hobby project, not affiliated with Star Cineplex. Always book on the official site.</footer>
+</main>
+
+<script>
+var FEATURED = "avengers-doomsday";
+var LABEL = {"live":"Tickets live","coming-soon":"Not on sale yet","not-on-sale":"Not on sale"};
+
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+function render(items){
+  var list = document.getElementById("list");
+  list.textContent = "";
+  items.forEach(function(m){
+    var li = el("li");
+    var img = el("img"); img.alt = ""; img.loading = "lazy";
+    if (m.poster) img.src = m.poster;
+    var t = el("div", "t");
+    t.appendChild(el("b", "", m.title));
+    if (m.date) t.appendChild(el("span", "", "Release " + m.date));
+    var chip = el("span", "chip" + (m.status === "live" ? " live" : m.status === "not-on-sale" ? " off" : ""), LABEL[m.status] || m.status);
+    li.appendChild(img); li.appendChild(t); li.appendChild(chip);
+    list.appendChild(li);
+  });
+
+  var f = items.filter(function(m){ return m.slug === FEATURED; })[0];
+  var box = document.getElementById("featured");
+  box.textContent = "";
+  if (f) {
+    var live = f.status === "live";
+    var s = el("div", "stub" + (live ? " live" : ""));
+    s.appendChild(el("h2", "", f.title));
+    s.appendChild(el("div", "state", live ? "Tickets are live. Book now." : "Tickets are not on sale yet."));
+    s.appendChild(el("p", "", live ? "Open the Star Cineplex site and pick your show." : "Join the channel and you will hear the moment this changes."));
+    box.appendChild(s);
+  }
+}
+
+fetch("status.json?t=" + Date.now())
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(function(){
+    document.getElementById("list").textContent = "";
+    document.getElementById("err").hidden = false;
+  });
+</script>
+</body>
+</html>
