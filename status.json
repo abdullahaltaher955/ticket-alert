@@ -1,0 +1,114 @@
+[
+ {
+  "title": "Spider-Man: Brand New Day",
+  "slug": "spider-man-brand-new-day",
+  "date": "2026-07-30",
+  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-983c11b92ad4463ba927f5f07efefacd.png",
+  "status": "live"
+ },
+ {
+  "title": "Avengers Endgame: Encore",
+  "slug": "avengers-endgame-encore",
+  "date": "2026-09-25",
+  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-b7fa7b173e00405f9e9c672742e79cdd.png",
+  "status": "live"
+ },
+ {
+  "title": "Resident Evil",
+  "slug": "resident-evil",
+  "date": "2026-10-02",
+  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-888c2dd50adb4fc2afbcedcc0e33563c.png",
+  "status": "live"
+ },
+ {
+  "title": "Chirkut",
+  "slug": "chirkut",
+  "date": "2026-10-16",
+  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-e91a25ae4bbd4f0ab3db5e1087a36198.jpg",
+  "status": "live"
+ },
+ {
+  "title": "Onno Pata",
+  "slug": "onno-pata",
+  "date": "2026-10-23",
+  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-eca92898ea35466c88b9264d6be7b903.png",
+  "status": "live"
+ },
+ {
+  "title": "Clayface",
+  "slug": "clayface",
+  "date": "2026-10-23",
+  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-a3de4baa87f743ab9cf301fe85e728eb.png",
+  "status": "live"
+ },
+ {
+  "title": "SOY",
+  "slug": "soy",
+  "date": "2026-11-13",
+  "poster": "https://cdn.kichole.com/mock/mirrored/movies/poster/4a812f7534d314f76ba7c8396083cfee.jpg",
+  "status": "live"
+ },
+ {
+  "title": "Japito Jibon",
+  "slug": "japito-jibon",
+  "date": "2026-11-20",
+  "poster": "https://cdn.kichole.com/mock/mirrored/movies/poster/d5dadd86965365693bb0f75b3b20e927.jpg",
+  "status": "live"
+ },
+ {
+  "title": "The Hunger Games: Sunrise on the Reaping",
+  "slug": "the-hunger-games-sunrise-on-the-reaping",
+  "date": "2026-11-20",
+  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-2e4e0d884f7f405eb85e5fc9df6a1a1e.jpg",
+  "status": "live"
+ },
+ {
+  "title": "Avengers: Doomsday",
+  "slug": "avengers-doomsday",
+  "date": "2026-12-18",
+  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-4678445dff774880a6b0da7349faebdc.png",
+  "status": "coming-soon"
+ },
+ {
+  "title": "Dune: Part Three",
+  "slug": "dune-part-three",
+  "date": "2026-12-18",
+  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-5fba0d4c7bd54eadab0399df416cc202.png",
+  "status": "coming-soon"
+ },
+ {
+  "title": "Jumanji: Open World",
+  "slug": "jumanji-open-world",
+  "date": "2026-12-25",
+  "poster": "https://cdn.kichole.com/mock/mirrored/movies/poster/1bd1c22d126aa2042e96f69d9b184fed.jpg",
+  "status": "coming-soon"
+ },
+ {
+  "title": "The Beekeeper 2",
+  "slug": "the-beekeeper-2",
+  "date": "2027-01-15",
+  "poster": "https://cdn.kichole.com/mock/mirrored/movies/poster/73d9ed8da98705cdec4234e13ac78312.jpg",
+  "status": "coming-soon"
+ },
+ {
+  "title": "Children of Blood and Bone",
+  "slug": "children-of-blood-and-bone",
+  "date": "2027-01-15",
+  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-e572d5b280b144bb88f3c6e42da830b5.png",
+  "status": "coming-soon"
+ },
+ {
+  "title": "Narnia: The Magician's Nephew",
+  "slug": "narnia-the-magicians-nephew",
+  "date": "2027-02-12",
+  "poster": "https://cdn.kichole.com/mock/mirrored/movies/poster/00ad2bff936dc4ac3e4a61ae0cdac3b1.jpg",
+  "status": "coming-soon"
+ },
+ {
+  "title": "K-POP: The Debut",
+  "slug": "k-pop-the-debut",
+  "date": "2027-02-26",
+  "poster": "https://cdn.kichole.com/mock/mirrored/movies/poster/1df1c575354d356a6d058b987f7933cc.jpg",
+  "status": "coming-soon"
+ }
+]
