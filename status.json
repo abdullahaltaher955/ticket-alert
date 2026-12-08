@@ -63,6 +63,13 @@
   "status": "live"
  },
  {
+  "title": "Manusher Bagan",
+  "slug": "manusher-bagan",
+  "date": "2026-12-11",
+  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-2913f473f4344a4d9c81328194a9aa1b.jpg",
+  "status": "coming-soon"
+ },
+ {
   "title": "Avengers: Doomsday",
   "slug": "avengers-doomsday",
   "date": "2026-12-18",
@@ -84,17 +91,17 @@
   "status": "coming-soon"
  },
  {
-  "title": "The Beekeeper 2",
-  "slug": "the-beekeeper-2",
-  "date": "2027-01-15",
-  "poster": "https://cdn.kichole.com/mock/mirrored/movies/poster/73d9ed8da98705cdec4234e13ac78312.jpg",
-  "status": "coming-soon"
- },
- {
   "title": "Children of Blood and Bone",
   "slug": "children-of-blood-and-bone",
   "date": "2027-01-15",
   "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-e572d5b280b144bb88f3c6e42da830b5.png",
+  "status": "coming-soon"
+ },
+ {
+  "title": "The Beekeeper 2",
+  "slug": "the-beekeeper-2",
+  "date": "2027-01-15",
+  "poster": "https://cdn.kichole.com/mock/mirrored/movies/poster/73d9ed8da98705cdec4234e13ac78312.jpg",
   "status": "coming-soon"
  },
  {
