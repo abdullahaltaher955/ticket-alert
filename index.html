@@ -17,7 +17,7 @@ body{margin:0;background:var(--night);color:var(--text);
   font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;line-height:1.55}
 main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
 a{color:inherit}
-h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 24px;font-weight:800;letter-spacing:-.02em}
 .lede{color:var(--muted);max-width:52ch;margin:0 0 28px;font-size:1.05rem}
 .btn{display:inline-block;background:var(--tg);color:#04202e;font-weight:700;
   padding:14px 22px;border-radius:10px;text-decoration:none}
@@ -57,7 +57,6 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 <body>
 <main>
   <h1>Get a Telegram alert the moment cinema tickets go on sale.</h1>
-  <p class="lede">Free, with no sign-up. A bot checks Star Cineplex every few minutes and posts to the channel as soon as a new movie opens for booking.</p>
   <a class="btn" href="https://t.me/movie_ticket_alert_bd">Join the Telegram channel</a>
 
   <section id="featured" aria-live="polite"></section>
@@ -66,8 +65,6 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
   <p class="sub">Every movie on the Star Cineplex schedule.</p>
   <ul id="list"><li>Loading movies…</li></ul>
   <p id="err" hidden>Could not load the movie list. Refresh to try again.</p>
-
-  <p class="how"><b>How it works:</b> a script on GitHub runs about every 5 minutes, compares the booking schedule with the last check, and sends one message per newly opened movie. GitHub can delay runs by a few minutes at busy times.</p>
 
   <footer>Unofficial hobby project, not affiliated with Star Cineplex. Always book on the official site.</footer>
 </main>
