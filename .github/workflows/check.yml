@@ -2,7 +2,7 @@ name: Ticket check
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: ticket-check
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   check:
