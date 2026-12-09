@@ -47,6 +47,10 @@ li .t span{color:var(--muted);font-size:.9rem}
   border:1px solid var(--wait);color:var(--wait);white-space:nowrap}
 .chip.live{border-color:var(--live);color:var(--live)}
 .chip.off{border-color:var(--line);color:var(--muted)}
+li .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.alert{font-size:.85rem;font-weight:700;padding:6px 12px;border-radius:999px;
+  background:var(--tg);color:#04202e;text-decoration:none;white-space:nowrap}
+.alert:hover{filter:brightness(1.1)}
 
 .how{margin-top:44px;color:var(--muted)}
 .how b{color:var(--text)}
@@ -91,7 +95,14 @@ function render(items){
     t.appendChild(el("b", "", m.title));
     if (m.date) t.appendChild(el("span", "", "Release " + m.date));
     var chip = el("span", "chip" + (m.status === "live" ? " live" : m.status === "not-on-sale" ? " off" : ""), LABEL[m.status] || m.status);
-    li.appendChild(img); li.appendChild(t); li.appendChild(chip);
+    var side = el("div", "side");
+    side.appendChild(chip);
+    if (m.status === "coming-soon" && m.id) {
+      var a = el("a", "alert", "Alert me");
+      a.href = "https://t.me/plexalertbdbot?start=" + encodeURIComponent(m.id);
+      side.appendChild(a);
+    }
+    li.appendChild(img); li.appendChild(t); li.appendChild(side);
     list.appendChild(li);
   });
 
@@ -104,6 +115,12 @@ function render(items){
     s.appendChild(el("h2", "", f.title));
     s.appendChild(el("div", "state", live ? "Tickets are live. Book now." : "Tickets are not on sale yet."));
     s.appendChild(el("p", "", live ? "Open the Star Cineplex site and pick your show." : "Join the channel and you will hear the moment this changes."));
+        if (!live && f.id) {
+      var b = el("a", "btn", "Alert me about this movie");
+      b.href = "https://t.me/plexalertbdbot?start=" + encodeURIComponent(f.id);
+      b.style.marginTop = "16px";
+      s.appendChild(b);
+    }
     box.appendChild(s);
   }
 }

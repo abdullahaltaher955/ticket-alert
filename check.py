@@ -92,6 +92,7 @@ def write_status(movies, live):
         else:
             st = "not-on-sale"
         items.append({
+            "id": mid,
             "title": m["title"]["en"],
             "slug": m["slug"],
             "date": m.get("localReleaseDate"),
