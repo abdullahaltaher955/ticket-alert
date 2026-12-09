@@ -1,9 +1,11 @@
-import os, sys, json, requests
+import os, sys, json, time, requests
 from dotenv import load_dotenv
 
 load_dotenv()
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
+WORKER_URL = os.getenv("WORKER_URL")
+ADMIN_SECRET = os.getenv("ADMIN_SECRET")
 
 ORG_ID = "0ab00001-0000-0000-0000-000000000001"
 SHOWS_URL = "https://api.kichole.com/inventory/api/shows"
@@ -19,16 +21,49 @@ def get_json(url):
     return r.json()
 
 
-def send(text):
+def send_to(chat_id, text):
     if DRY_RUN:
-        print("[DRY RUN]\n" + text + "\n")
+        print(f"[DRY RUN to {chat_id}]\n{text}\n")
         return True
     r = requests.post(
         f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-        data={"chat_id": CHAT_ID, "text": text},
+        data={"chat_id": chat_id, "text": text},
         timeout=20,
     )
     return r.status_code == 200
+
+
+def send(text):
+    return send_to(CHAT_ID, text)
+
+
+def get_subscribers(movie_id):
+    if not WORKER_URL or not ADMIN_SECRET:
+        return []
+    for _ in range(3):
+        try:
+            r = requests.get(
+                WORKER_URL.rstrip("/") + "/subscribers",
+                params={"movie_id": movie_id},
+                headers={"Authorization": f"Bearer {ADMIN_SECRET}"},
+                timeout=15,
+            )
+            if r.status_code == 200:
+                return r.json()
+        except requests.RequestException:
+            pass
+        time.sleep(2)
+    print("Could not load subscribers for", movie_id)
+    return []
+
+
+def notify_subscribers(movie_id, text):
+    sent = 0
+    for chat_id in get_subscribers(movie_id):
+        if send_to(chat_id, text):
+            sent += 1
+        time.sleep(0.05)
+    print(f"Private alerts sent: {sent}")
 
 
 def build_message(movie_id, mshows, movies):
@@ -86,8 +121,10 @@ def main():
         for mid in live:
             if mid in known:
                 continue
-            if send(build_message(mid, live[mid], movies)):
+            msg = build_message(mid, live[mid], movies)
+            if send(msg):
                 known.add(mid)
+                notify_subscribers(mid, msg)
                 print("Alert sent:", movies.get(mid, {}).get("title", {}).get("en", mid))
             else:
                 print("Telegram send failed, will retry next run:", mid)
