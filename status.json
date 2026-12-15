@@ -80,19 +80,19 @@
   "status": "live"
  },
  {
-  "id": "644a3bb9-0dca-4b45-87b4-f86c90936dc5",
-  "title": "Avengers: Doomsday",
-  "slug": "avengers-doomsday",
-  "date": "2026-12-18",
-  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-4678445dff774880a6b0da7349faebdc.png",
-  "status": "coming-soon"
- },
- {
   "id": "ca2a0022-5a8f-404c-af68-1e7e0fa601c0",
   "title": "Dune: Part Three",
   "slug": "dune-part-three",
   "date": "2026-12-18",
   "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-5fba0d4c7bd54eadab0399df416cc202.png",
+  "status": "live"
+ },
+ {
+  "id": "644a3bb9-0dca-4b45-87b4-f86c90936dc5",
+  "title": "Avengers: Doomsday",
+  "slug": "avengers-doomsday",
+  "date": "2026-12-18",
+  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-4678445dff774880a6b0da7349faebdc.png",
   "status": "coming-soon"
  },
  {
