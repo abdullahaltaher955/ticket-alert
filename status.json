@@ -8,35 +8,11 @@
   "status": "live"
  },
  {
-  "id": "72e32e61-bde4-4888-8c02-aebab8296e65",
-  "title": "Avengers Endgame: Encore",
-  "slug": "avengers-endgame-encore",
-  "date": "2026-09-25",
-  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-b7fa7b173e00405f9e9c672742e79cdd.png",
-  "status": "live"
- },
- {
   "id": "d31224b1-04cd-4610-8f91-011459e32dca",
   "title": "Resident Evil",
   "slug": "resident-evil",
   "date": "2026-10-02",
   "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-888c2dd50adb4fc2afbcedcc0e33563c.png",
-  "status": "live"
- },
- {
-  "id": "73b27813-4d8a-4a25-9926-d7313c83f459",
-  "title": "Chirkut",
-  "slug": "chirkut",
-  "date": "2026-10-16",
-  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-e91a25ae4bbd4f0ab3db5e1087a36198.jpg",
-  "status": "live"
- },
- {
-  "id": "df83ce13-d778-4b7a-a89a-d947950ea7fe",
-  "title": "Onno Pata",
-  "slug": "onno-pata",
-  "date": "2026-10-23",
-  "poster": "https://cdn.kichole.com/mock/movies/uploads/0ab00001000000000000000000000001/poster-eca92898ea35466c88b9264d6be7b903.png",
   "status": "live"
  },
  {
